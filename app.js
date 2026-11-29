@@ -2035,4 +2035,4 @@ new ResizeObserver(resize).observe(stage);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);
 renderGrid();loadCustom();loadCatalog();paintStkCard();
 })();
-if('serviceWorker' in navigator&&location.protocol!=='file:'&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator&&location.protocol!=='file:'&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>{if(r.active)r.active.postMessage('rellenar')},4000)).catch(()=>{}))}
